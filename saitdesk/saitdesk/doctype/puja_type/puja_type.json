@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "autoname": "field:puja_name",
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "puja_name",
+  "duration_minutes",
+  "base_dakshina",
+  "description",
+  "samagri_section",
+  "default_samagri"
+ ],
+ "fields": [
+  {
+   "fieldname": "puja_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Puja Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "60",
+   "fieldname": "duration_minutes",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Duration (Minutes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "base_dakshina",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Base Dakshina"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "samagri_section",
+   "fieldtype": "Section Break",
+   "label": "Default Samagri"
+  },
+  {
+   "fieldname": "default_samagri",
+   "fieldtype": "Table",
+   "label": "Default Samagri",
+   "options": "Samagri Item"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaitDesk",
+ "name": "Puja Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -24,3 +24,17 @@ One short section per milestone: what I built, which Frappe component, the Node 
 **Frappe component:** the app folder is the unit that gets versioned. The bench itself is not committed.
 
 **Node equivalent:** committing a package, not the whole workspace.
+
+## M3: Master DocTypes
+
+**What I built:** three DocTypes. Samagri Item (child table), Pandit (naming series `PND-.####`), Puja Type (named by `puja_name`, owns a `default_samagri` child table).
+
+**Frappe components:** DocType JSON, Child Table (`istable: 1`), Link field, `autoname`, naming series, `bench migrate`, auto-generated REST under `/api/resource/<DocType>`.
+
+**Node equivalent:** a Prisma model plus Express CRUD routes plus an admin UI, all produced from one JSON file.
+
+**What surprised me:**
+- Each DocType is a folder with `.json` (schema), `.py` (controller) and `__init__.py`. Migrate syncs the JSON into a table named `tab<DocType>`.
+- Posting a Puja Type with a nested `default_samagri` list saved the child rows in one request. Child rows get `parent`, `parenttype` and `idx` columns.
+- `/api/resource` needs a logged in session. Every call went through the same permission system as the UI.
+- Pandit `user` is a Link to User, which sets up permissions later.
