@@ -14,7 +14,7 @@ Puja booking and Pandit scheduling, built on the Frappe framework (v16).
 | Puja Booking with approval lifecycle | Submittable DocType (docstatus 0/1/2) | Done |
 | No double booking of a Pandit | Controller `validate` + row lock | Done |
 | Commission and net payout calculation | Controller | Done |
-| Booking API for a React frontend | Whitelisted methods | Planned |
+| Booking API for a React frontend | Whitelisted methods | Done |
 | Roles: SaitDesk Manager, Pandit | Roles, User Permissions, fixtures | Planned |
 | Daily reminder for tomorrow's bookings | Scheduler event | Planned |
 | Pandit Earnings report | Script Report | Planned |
@@ -56,11 +56,35 @@ Local note: if port 3306 is already used by another MySQL, run MariaDB on anothe
 
 ## API usage
 
-Planned. Endpoints will be documented here as they are built, with `curl` examples:
+Base URL: `http://saitdesk.localhost:8000`
 
-- `GET /api/resource/<DocType>`: auto-generated REST for every DocType
-- `POST /api/method/saitdesk.api.get_available_pandits`
-- `POST /api/method/saitdesk.api.create_booking`
+Two auth options:
+- Session: `POST /api/method/login` with `{"usr": "...", "pwd": "..."}`, then reuse the cookie.
+- Token: header `Authorization: token <api_key>:<api_secret>` (generate keys on the User form, API Access section).
+
+### Whitelisted methods
+
+```bash
+# Pandits free for a slot
+curl -G "$BASE/api/method/saitdesk.api.get_available_pandits" \
+  -H "Authorization: token $KEY:$SECRET" \
+  --data-urlencode "puja_type=Satyanarayan Puja" \
+  --data-urlencode "puja_date=2027-06-01" \
+  --data-urlencode "start_time=10:00:00"
+
+# Create and submit a booking (returns the booking name)
+curl -X POST "$BASE/api/method/saitdesk.api.create_booking" \
+  -H "Authorization: token $KEY:$SECRET" -H "Content-Type: application/json" \
+  -d '{"puja_type":"Satyanarayan Puja","pandit":"PND-0001","puja_date":"2027-06-01",
+       "start_time":"10:00:00","jajman_name":"Sita Rai","jajman_phone":"9800000001"}'
+```
+
+Responses are wrapped as `{"message": ...}`. Validation failures return HTTP 417 with the reason in `_server_messages`.
+
+### Auto-generated REST
+
+- `GET/POST /api/resource/<DocType>`
+- `GET/PUT/DELETE /api/resource/<DocType>/<name>`
 
 ## Docs
 

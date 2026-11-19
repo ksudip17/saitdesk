@@ -67,3 +67,17 @@ One short section per milestone: what I built, which Frappe component, the Node 
 - Frappe locks a document's own row before validate, so two requests can deadlock. The loser is rolled back, so there is no corruption, and I turn it into a friendly "try again" error.
 - Concurrent creates were already serialised by the naming series row, which is accidental protection that edits and moves do not get.
 - Cancelled bookings free the slot automatically, because the check ignores `docstatus = 2`.
+
+## M6: Whitelisted API
+
+**What I built:** `saitdesk/api.py` with `get_available_pandits` (GET) and `create_booking` (POST only, inserts then submits).
+
+**Frappe components:** `@frappe.whitelist()`, `/api/method/<dotted.path>`, session login, token auth (`api_key:api_secret`), `frappe.get_list`, `frappe.throw`.
+
+**Node equivalent:** Express route handlers plus auth middleware, where the URL is just the Python module path.
+
+**What surprised me:**
+- A function is private until whitelisted, and the URL mirrors the module path.
+- Return values are wrapped in `{"message": ...}`.
+- Declaring required args without defaults gives a raw TypeError, so I default them to None and validate with a helper for a clean 417 message.
+- `allow_guest` is off, and an unauthenticated call returns 403.
