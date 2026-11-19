@@ -97,3 +97,17 @@ One short section per milestone: what I built, which Frappe component, the Node 
 - The same `get_available_pandits` API returns different data per user because it uses `get_list`.
 
 **Notes:** `get_all` ignores permissions, so it is only safe in trusted server code. Raw SQL (like our overlap check) also bypasses permissions, which is what we want there so a Pandit's own view can never hide a real clash.
+
+## M9a: Tests
+
+**What I built:** four `IntegrationTestCase` tests in `test_puja_booking.py`: overlap rejected, commission and net amount, cancel frees the slot, past booking rejected.
+
+**Frappe components:** `IntegrationTestCase` (v16 name of `FrappeTestCase`), `bench run-tests`, `allow_tests` site flag.
+
+**Node equivalent:** Jest integration tests against a real test database.
+
+**What surprised me:**
+- In v16 `FrappeTestCase` is only a deprecated alias for `IntegrationTestCase`.
+- Frappe refuses to run tests until the site sets `allow_tests`, so I made a separate `saitdesk-test.localhost` site to keep demo data safe.
+- The database rolls back after the whole class, not after each test, so a unique-named record (Puja Type) created in `setUp` collided on the second test. I made the name unique per test.
+- I proved the tests have teeth by breaking the controller on purpose (cancelled still blocking, wrong commission formula): the matching test failed each time.

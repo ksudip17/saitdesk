@@ -18,7 +18,7 @@ Puja booking and Pandit scheduling, built on the Frappe framework (v16).
 | Roles: SaitDesk Manager, Pandit | Roles, User Permissions, fixtures | Done |
 | Daily reminder for tomorrow's bookings | Scheduler event | Planned |
 | Pandit Earnings report | Script Report | Planned |
-| Automated tests | FrappeTestCase | Planned |
+| Automated tests | IntegrationTestCase (v16 name of FrappeTestCase) | Done |
 | Minimal React booking page | React (Vite) + Frappe REST | Planned |
 
 ## Tech stack
@@ -95,6 +95,18 @@ Responses are wrapped as `{"message": ...}`. Validation failures return HTTP 417
 ## License
 
 MIT
+
+## Tests
+
+Tests run on a separate throwaway site so demo data is never touched:
+
+```bash
+bench new-site saitdesk-test.localhost --install-app saitdesk
+bench --site saitdesk-test.localhost set-config allow_tests true
+bench --site saitdesk-test.localhost run-tests --app saitdesk
+```
+
+Covered: overlapping booking rejected (same pandit only), commission and net amount, cancelled booking frees the slot, past booking rejected.
 
 ## Roles and permissions
 
