@@ -52,3 +52,18 @@ One short section per milestone: what I built, which Frappe component, the Node 
 - Editing a submitted booking fails with `UpdateAfterSubmitError`: the lock is enforced by the framework.
 - Cancel then amend creates a new draft named `SAIT-2026-0001-1`, linked by `amended_from`. The old record stays as history.
 - `status` stays "Draft" after submit until the controller sets it (M5).
+
+## M5: Controller logic and concurrency
+
+**What I built:** `puja_booking.py` with `validate` (end time, past-date block, default samagri copy, commission and net, overlap check), `on_submit` (status Confirmed) and `on_cancel` (status Cancelled, slot freed because the overlap query ignores `docstatus = 2`).
+
+**Frappe components:** controller hooks, `frappe.throw`, `frappe.db.get_value(for_update=True)`, `frappe.db.sql`, per-request transaction, `db_set`.
+
+**Node equivalent:** a service layer inside a Prisma `$transaction` using `SELECT ... FOR UPDATE`.
+
+**What surprised me (and what I proved with parallel requests):**
+- A plain check-then-save race is real: two edits moving different drafts to the same slot both saved, giving a double booking.
+- Locking only the Pandit row was NOT enough. MariaDB runs REPEATABLE READ, so the later plain SELECT read an old snapshot. The overlap query itself must be a locking read (`FOR UPDATE`).
+- Frappe locks a document's own row before validate, so two requests can deadlock. The loser is rolled back, so there is no corruption, and I turn it into a friendly "try again" error.
+- Concurrent creates were already serialised by the naming series row, which is accidental protection that edits and moves do not get.
+- Cancelled bookings free the slot automatically, because the check ignores `docstatus = 2`.
