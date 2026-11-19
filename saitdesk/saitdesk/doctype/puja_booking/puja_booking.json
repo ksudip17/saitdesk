@@ -1,0 +1,200 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-19 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "jajman_name",
+  "jajman_phone",
+  "column_break_1",
+  "status",
+  "amended_from",
+  "booking_section",
+  "puja_type",
+  "pandit",
+  "column_break_2",
+  "puja_date",
+  "start_time",
+  "end_time",
+  "samagri_section",
+  "samagri",
+  "amount_section",
+  "dakshina",
+  "commission_percent",
+  "column_break_3",
+  "commission_amount",
+  "net_to_pandit"
+ ],
+ "fields": [
+  {
+   "default": "SAIT-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "SAIT-.YYYY.-.####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jajman_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Jajman Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jajman_phone",
+   "fieldtype": "Data",
+   "label": "Jajman Phone",
+   "options": "Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nConfirmed\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Puja Booking",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "booking_section",
+   "fieldtype": "Section Break",
+   "label": "Booking"
+  },
+  {
+   "fieldname": "puja_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Puja Type",
+   "options": "Puja Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pandit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Pandit",
+   "options": "Pandit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "puja_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Puja Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "label": "Start Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "label": "End Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "samagri_section",
+   "fieldtype": "Section Break",
+   "label": "Samagri"
+  },
+  {
+   "fieldname": "samagri",
+   "fieldtype": "Table",
+   "label": "Samagri",
+   "options": "Samagri Item"
+  },
+  {
+   "fieldname": "amount_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "dakshina",
+   "fieldtype": "Currency",
+   "label": "Dakshina",
+   "reqd": 1
+  },
+  {
+   "default": "10",
+   "fieldname": "commission_percent",
+   "fieldtype": "Percent",
+   "label": "Commission %"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "commission_amount",
+   "fieldtype": "Currency",
+   "label": "Commission Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_to_pandit",
+   "fieldtype": "Currency",
+   "label": "Net To Pandit",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaitDesk",
+ "name": "Puja Booking",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

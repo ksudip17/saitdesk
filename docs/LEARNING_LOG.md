@@ -38,3 +38,17 @@ One short section per milestone: what I built, which Frappe component, the Node 
 - Posting a Puja Type with a nested `default_samagri` list saved the child rows in one request. Child rows get `parent`, `parenttype` and `idx` columns.
 - `/api/resource` needs a logged in session. Every call went through the same permission system as the UI.
 - Pandit `user` is a Link to User, which sets up permissions later.
+
+## M4: Puja Booking (submittable DocType)
+
+**What I built:** `Puja Booking` with naming series `SAIT-.YYYY.-.####`, links to Puja Type and Pandit, a `samagri` child table, amount fields, `status`, and `amended_from`. `is_submittable` is on.
+
+**Frappe components:** submittable DocType, `docstatus` (0 draft, 1 submitted, 2 cancelled), naming series, `amended_from`, `read_only` fields, `track_changes`.
+
+**Node equivalent:** my PanditBaje booking state machine, except Frappe supplies the lock after submit and the submit, cancel, amend transitions. I only add logic to them.
+
+**What surprised me:**
+- Submit is just a change of `docstatus` from 0 to 1 (REST: `PUT {"docstatus": 1}`).
+- Editing a submitted booking fails with `UpdateAfterSubmitError`: the lock is enforced by the framework.
+- Cancel then amend creates a new draft named `SAIT-2026-0001-1`, linked by `amended_from`. The old record stays as history.
+- `status` stays "Draft" after submit until the controller sets it (M5).

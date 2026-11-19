@@ -11,7 +11,7 @@ Puja booking and Pandit scheduling, built on the Frappe framework (v16).
 | Feature | Frappe component | Status |
 |---|---|---|
 | Pandit, Puja Type, Samagri Item masters | DocType, Child Table | Done |
-| Puja Booking with approval lifecycle | Submittable DocType (docstatus 0/1/2) | Planned |
+| Puja Booking with approval lifecycle | Submittable DocType (docstatus 0/1/2) | Done (schema), logic in M5 |
 | No double booking of a Pandit | Controller `validate` + row lock | Planned |
 | Commission and net payout calculation | Controller | Planned |
 | Booking API for a React frontend | Whitelisted methods | Planned |
