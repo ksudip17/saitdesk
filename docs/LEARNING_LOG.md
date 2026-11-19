@@ -81,3 +81,19 @@ One short section per milestone: what I built, which Frappe component, the Node 
 - Return values are wrapped in `{"message": ...}`.
 - Declaring required args without defaults gives a raw TypeError, so I default them to None and validate with a helper for a clean 417 message.
 - `allow_guest` is off, and an unauthenticated call returns 403.
+
+## M7: Roles and permissions
+
+**What I built:** roles `SaitDesk Manager` and `Pandit`, role permissions in each DocType JSON, a `Pandit.on_update` hook that grants the role and creates a User Permission, and the roles exported as fixtures.
+
+**Frappe components:** Role, DocType permission rules, User Permission, fixtures in `hooks.py`, `frappe.get_list` vs `frappe.get_all`.
+
+**Node equivalent:** RBAC middleware plus a per-user `where` filter, except here both are data, and the filter applies to every query automatically.
+
+**What I proved by logging in as each user:**
+- pandit1 sees only their booking. Opening pandit2's booking returns 403.
+- The Pandit list for pandit1 contains only PND-0001, because a User Permission on Pandit filters every DocType that links to Pandit.
+- Pandit users get 403 on create and delete.
+- The same `get_available_pandits` API returns different data per user because it uses `get_list`.
+
+**Notes:** `get_all` ignores permissions, so it is only safe in trusted server code. Raw SQL (like our overlap check) also bypasses permissions, which is what we want there so a Pandit's own view can never hide a real clash.

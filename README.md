@@ -15,7 +15,7 @@ Puja booking and Pandit scheduling, built on the Frappe framework (v16).
 | No double booking of a Pandit | Controller `validate` + row lock | Done |
 | Commission and net payout calculation | Controller | Done |
 | Booking API for a React frontend | Whitelisted methods | Done |
-| Roles: SaitDesk Manager, Pandit | Roles, User Permissions, fixtures | Planned |
+| Roles: SaitDesk Manager, Pandit | Roles, User Permissions, fixtures | Done |
 | Daily reminder for tomorrow's bookings | Scheduler event | Planned |
 | Pandit Earnings report | Script Report | Planned |
 | Automated tests | FrappeTestCase | Planned |
@@ -95,3 +95,12 @@ Responses are wrapped as `{"message": ...}`. Validation failures return HTTP 417
 ## License
 
 MIT
+
+## Roles and permissions
+
+| Role | Access |
+|---|---|
+| SaitDesk Manager | Full access to Pandit, Puja Type, Puja Booking (including submit, cancel, amend) |
+| Pandit | Read only. A User Permission limits them to their own Pandit record and therefore their own bookings |
+
+Linking a Pandit to a User (`Pandit.user`) grants the Pandit role and creates the User Permission automatically (see `pandit.py`). Roles are exported as fixtures in `saitdesk/fixtures/role.json`.

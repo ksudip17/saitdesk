@@ -279,3 +279,11 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Fixtures
+# --------
+# Roles are data in the database. Exporting them as fixtures puts them in
+# saitdesk/fixtures/role.json so `bench migrate` recreates them on any site.
+fixtures = [
+	{"dt": "Role", "filters": [["name", "in", ["SaitDesk Manager", "Pandit"]]]},
+]
