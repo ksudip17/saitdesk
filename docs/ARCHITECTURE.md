@@ -1,6 +1,6 @@
 # SaitDesk Architecture
 
-This document describes the design. Sections marked (planned) are not built yet.
+This document describes the design. Features that are not built are listed at the end.
 
 ## 1. Where the code lives
 
@@ -11,8 +11,8 @@ frappe-bench/
     saitdesk/      this repo
       saitdesk/
         hooks.py           app config: scheduler, fixtures, doc events
-        api.py             whitelisted methods for the frontend (planned)
-        saitdesk/          the module: one folder per DocType (planned)
+        api.py             whitelisted methods for the frontend
+        saitdesk/          the module: one folder per DocType
   sites/
     saitdesk.localhost/    one site: its own database and config
   config/, env/, logs/, Procfile
@@ -20,7 +20,7 @@ frappe-bench/
 
 An app is code. A site is a tenant with its own database. The app is installed on the site.
 
-## 2. DocTypes and relations (planned)
+## 2. DocTypes and relations
 
 ```
 Pandit (master)                 Puja Type (master)
@@ -46,7 +46,7 @@ Pandit (master)                 Puja Type (master)
 - Link field: a foreign key to another DocType.
 - Child table: rows that belong to a parent document and cannot exist alone. Samagri Item is the child table in both Puja Type and Puja Booking.
 
-## 3. Booking lifecycle (planned)
+## 3. Booking lifecycle
 
 ```
 Draft (docstatus 0)  --submit-->  Confirmed (docstatus 1)  --cancel--> Cancelled (docstatus 2)
@@ -57,18 +57,23 @@ Draft (docstatus 0)  --submit-->  Confirmed (docstatus 1)  --cancel--> Cancelled
 - `on_cancel` sets status Cancelled. Cancelled bookings are ignored by the overlap check, so the slot is free again.
 - Concurrency: the Pandit row is locked with `SELECT ... FOR UPDATE` before the overlap check, so two simultaneous requests cannot both pass it.
 
-## 4. How React talks to Frappe (planned)
+## 4. How a client talks to Frappe
 
 ```
-React (Vite)  --HTTP-->  /api/method/saitdesk.api.get_available_pandits
+HTTP client   --HTTP-->  /api/method/saitdesk.api.get_available_pandits
                          /api/method/saitdesk.api.create_booking
                          /api/resource/<DocType>   (auto REST)
 ```
 
-- Whitelisted methods expose only the operations the frontend needs.
+- Whitelisted methods expose only the operations a frontend needs.
 - Auth: session cookie from `/api/method/login`, or token `api_key:api_secret`.
-- CORS is enabled with `allow_cors` in site config for the dev server origin.
 
 ## 5. Runtime processes
 
 `bench start` runs: web server (8000), Socket.IO (9000), a background worker, the scheduler, two Redis instances (cache 13000, queue 11000), and an asset watcher.
+
+## 6. Not built yet
+
+- Daily reminder job for tomorrow's bookings (scheduler event)
+- Pandit Earnings report (Script Report)
+- React booking page (Vite)

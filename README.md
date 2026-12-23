@@ -2,7 +2,9 @@
 
 Puja booking and Pandit scheduling, built on the Frappe framework (v16).
 
-"Sait" (साइत) is the auspicious time fixed for a ritual in Nepal. A family (Jajman) books a Pandit for a Puja at a date and time. A Pandit can never be double-booked. Each booking carries the required Samagri (ritual items), a dakshina amount, and a platform commission.
+"Sait" (साइत) is the auspicious time fixed for a ritual in Nepal. A family (Jajman) books a Pandit for a Puja at a date and time. Double-booking a Pandit is prevented for bookings created through the app (`validate` + row lock). Each booking carries the required Samagri (ritual items), a dakshina amount, and a platform commission.
+
+Draft bookings also reserve their slot.
 
 > Status: work in progress. The sections below say what is built and what is planned.
 
@@ -90,7 +92,6 @@ Responses are wrapped as `{"message": ...}`. Validation failures return HTTP 417
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Learning log](docs/LEARNING_LOG.md)
-- Interview notes: added at the end of the project
 
 ## License
 
