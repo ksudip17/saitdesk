@@ -74,7 +74,19 @@ class TestPujaBooking(IntegrationTestCase):
 
 		self.make_booking("10:00:00").insert()  # now accepted
 
-	# 4. Bookings in the past are blocked
+	# 4. Zero dakshina is kept, not replaced by the base dakshina
+	def test_zero_dakshina_stays_zero(self):
+		booking = self.make_booking("10:00:00", dakshina=0).insert()
+		self.assertEqual(booking.dakshina, 0)
+		self.assertEqual(booking.commission_amount, 0)
+		self.assertEqual(booking.net_to_pandit, 0)
+
+	# 5. Commission above 100 percent is rejected
+	def test_commission_above_100_is_rejected(self):
+		with self.assertRaises(frappe.ValidationError):
+			self.make_booking("10:00:00", commission_percent=101).insert()
+
+	# 6. Bookings in the past are blocked
 	def test_past_booking_is_rejected(self):
 		with self.assertRaises(frappe.ValidationError):
 			self.make_booking("10:00:00", puja_date=add_days(nowdate(), -1)).insert()

@@ -23,6 +23,8 @@ def get_available_pandits(puja_type=None, puja_date=None, start_time=None):
 
 	start = datetime.combine(getdate(puja_date), get_time(start_time))
 	end = start + timedelta(minutes=duration)
+	if end.date() != start.date():
+		frappe.throw(_("A puja must finish on the same day it starts."))
 
 	busy = frappe.db.sql_list(
 		"""

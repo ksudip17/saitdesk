@@ -21,6 +21,8 @@ class PujaBooking(Document):
 
 	def set_times(self):
 		duration = frappe.db.get_value("Puja Type", self.puja_type, "duration_minutes") or 0
+		if duration <= 0:
+			frappe.throw(_("Puja duration must be more than 0 minutes."))
 		start = self.get_start_datetime()
 		end = start + timedelta(minutes=duration)
 		if end.date() != start.date():
@@ -39,8 +41,12 @@ class PujaBooking(Document):
 			self.append("samagri", {"item_name": row.item_name, "qty": row.qty, "uom": row.uom})
 
 	def calculate_amounts(self):
-		if not self.dakshina:
+		if self.dakshina is None:
 			self.dakshina = frappe.db.get_value("Puja Type", self.puja_type, "base_dakshina") or 0
+		if flt(self.dakshina) < 0:
+			frappe.throw(_("Dakshina cannot be negative."))
+		if not 0 <= flt(self.commission_percent) <= 100:
+			frappe.throw(_("Commission % must be between 0 and 100."))
 		self.commission_amount = flt(
 			flt(self.dakshina) * flt(self.commission_percent) / 100,
 			self.precision("commission_amount"),
