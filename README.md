@@ -173,7 +173,7 @@ bench start
 
 Open http://saitdesk.localhost:8000 and log in as `Administrator` with the password you chose during `new-site`. The app ships no demo data, so create a Pandit and a Puja Type first.
 
-## Not built yet
+## Working on..
 
 - Scheduled reminder for tomorrow's bookings
 - Pandit Earnings report
