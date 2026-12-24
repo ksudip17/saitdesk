@@ -21,7 +21,7 @@ I built this project to learn Frappe as a Node.js developer. A comparison with E
 
 ```mermaid
 flowchart LR
-    Client["Client<br/>(Desk UI / Postman / future React app)"]
+    Client["Client<br/>(Desk UI / Postman / React app)"]
 
     subgraph Frappe["Frappe Framework"]
         REST["/api/resource/&lt;DocType&gt;<br/>auto-generated CRUD"]
@@ -173,9 +173,17 @@ bench start
 
 Open http://saitdesk.localhost:8000 and log in as `Administrator` with the password you chose during `new-site`. The app ships no demo data, so create a Pandit and a Puja Type first.
 
-## Working on..
+## React booking page
 
-- React frontend
+A small Vite app in `frontend/` for local development. With `bench start` running:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and log in as `Administrator` or a SaitDesk Manager. The dev server forwards `/api` to port 8000 for `saitdesk.localhost` (set `FRAPPE_SITE` to use another site). Production hosting is not set up.
 
 ## Tech stack
 
