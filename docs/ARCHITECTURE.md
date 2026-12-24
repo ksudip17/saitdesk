@@ -1,6 +1,6 @@
 # SaitDesk Architecture
 
-This document describes the design. Features that are not built are listed at the end.
+This document describes the design.
 
 ## 1. Where the code lives
 
@@ -60,13 +60,14 @@ Draft (docstatus 0)  --submit-->  Confirmed (docstatus 1)  --cancel--> Cancelled
 ## 4. How a client talks to Frappe
 
 ```
-HTTP client   --HTTP-->  /api/method/saitdesk.api.get_available_pandits
+React / HTTP  --HTTP-->  /api/method/saitdesk.api.get_available_pandits
                          /api/method/saitdesk.api.create_booking
                          /api/resource/<DocType>   (auto REST)
 ```
 
 - Whitelisted methods expose only the operations a frontend needs.
 - Auth: session cookie from `/api/method/login`, or token `api_key:api_secret`.
+- The React page in `frontend/` uses the session cookie through the Vite dev proxy, so local development needs no CORS setup.
 
 The Pandit Earnings report (Script Report) totals submitted bookings per Pandit and follows the caller's permissions.
 
@@ -75,7 +76,3 @@ A daily job at 18:00 (`tasks.py`) emails each Pandit about tomorrow's confirmed 
 ## 5. Runtime processes
 
 `bench start` runs: web server (8000), Socket.IO (9000), a background worker, the scheduler, two Redis instances (cache 13000, queue 11000), and an asset watcher.
-
-## 6. Not built yet
-
-- React booking page (Vite)
