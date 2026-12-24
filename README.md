@@ -176,7 +176,6 @@ Open http://saitdesk.localhost:8000 and log in as `Administrator` with the passw
 ## Working on..
 
 - Scheduled reminder for tomorrow's bookings
-- Pandit Earnings report
 - React frontend
 
 ## Tech stack
