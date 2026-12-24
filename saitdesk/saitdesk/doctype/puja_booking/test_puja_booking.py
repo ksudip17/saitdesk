@@ -2,6 +2,8 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, nowdate
 
+from saitdesk.api import create_booking
+
 
 class TestPujaBooking(IntegrationTestCase):
 	"""Each test runs against fresh Pandit and Puja Type records, rolled back afterwards."""
@@ -90,3 +92,16 @@ class TestPujaBooking(IntegrationTestCase):
 	def test_past_booking_is_rejected(self):
 		with self.assertRaises(frappe.ValidationError):
 			self.make_booking("10:00:00", puja_date=add_days(nowdate(), -1)).insert()
+
+	# 7. An empty dakshina from the API means the base dakshina
+	def test_empty_dakshina_from_api_uses_base(self):
+		name = create_booking(
+			puja_type=self.puja_type.name,
+			pandit=self.pandit.name,
+			puja_date=self.date,
+			start_time="10:00:00",
+			jajman_name="Test Family",
+			jajman_phone="9800000000",
+			dakshina="",
+		)
+		self.assertEqual(frappe.db.get_value("Puja Booking", name, "dakshina"), 5000)
