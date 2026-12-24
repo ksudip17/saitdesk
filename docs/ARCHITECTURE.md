@@ -70,11 +70,12 @@ HTTP client   --HTTP-->  /api/method/saitdesk.api.get_available_pandits
 
 The Pandit Earnings report (Script Report) totals submitted bookings per Pandit and follows the caller's permissions.
 
+A daily job at 18:00 (`tasks.py`) emails each Pandit about tomorrow's confirmed bookings. `reminder_sent_on` prevents duplicates. It needs an outgoing Email Account.
+
 ## 5. Runtime processes
 
 `bench start` runs: web server (8000), Socket.IO (9000), a background worker, the scheduler, two Redis instances (cache 13000, queue 11000), and an asset watcher.
 
 ## 6. Not built yet
 
-- Daily reminder job for tomorrow's bookings (scheduler event)
 - React booking page (Vite)

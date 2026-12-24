@@ -175,7 +175,6 @@ Open http://saitdesk.localhost:8000 and log in as `Administrator` with the passw
 
 ## Working on..
 
-- Scheduled reminder for tomorrow's bookings
 - React frontend
 
 ## Tech stack

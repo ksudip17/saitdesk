@@ -280,6 +280,15 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 
+# Scheduled Tasks
+# ---------------
+# Every day at 18:00, remind Pandits about tomorrow's bookings.
+scheduler_events = {
+	"cron": {
+		"0 18 * * *": ["saitdesk.tasks.send_booking_reminders"],
+	},
+}
+
 # Fixtures
 # --------
 # Roles are data in the database. Exporting them as fixtures puts them in
