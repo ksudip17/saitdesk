@@ -79,7 +79,7 @@ def create_booking(
 			"start_time": start_time,
 			"jajman_name": jajman_name,
 			"jajman_phone": jajman_phone,
-			"dakshina": dakshina,  # empty means: use the Puja Type base dakshina
+			"dakshina": None if dakshina == "" else dakshina,  # empty means: use the Puja Type base dakshina
 		}
 	)
 	booking.insert()  # runs validate: overlap check, locking, amounts
