@@ -4,7 +4,7 @@ Puja booking and Pandit scheduling, built on the Frappe Framework.
 
 "Sait" (साइत) is the auspicious time fixed for a ritual in Nepal. SaitDesk lets a family (Jajman) book a Pandit for a puja at a date and time. It calculates the end time, copies the default ritual items (samagri), works out the commission and the Pandit's net amount, and prevents overlapping bookings for the same Pandit.
 
-I built this project to learn Frappe as a Node.js developer. A comparison with Express + Prisma is on my blog: [khatiwadasudip.com.np/blog](https://khatiwadasudip.com.np/blog).
+I built this project to learn Frappe as a Node.js developer. A comparison with Express + Prisma is on my blog: [A Node.js Developer Learns Frappe: DocTypes vs Express + Prisma](https://khatiwadasudip.com.np/blog/frappe-doctypes-vs-express-prisma).
 
 ## Features
 
@@ -15,7 +15,10 @@ I built this project to learn Frappe as a Node.js developer. A comparison with E
 - Overlap check with row locking, so two parallel requests cannot book the same Pandit slot
 - Two whitelisted APIs for a frontend: available Pandits and booking creation
 - Roles and permissions: a Pandit user sees only their own bookings
-- Integration tests for the booking rules
+- Pandit Earnings report: bookings, dakshina, commission and net amount per Pandit for confirmed bookings in a date range (this month by default)
+- Email reminder to the Pandit at 18:00 for the next day's confirmed bookings, sent once per booking
+- React booking page for local development
+- Integration tests for booking rules, permissions, reminders and concurrent edits, run by GitHub Actions
 
 ## Architecture
 
@@ -114,7 +117,7 @@ sequenceDiagram
 Notes:
 - This protects bookings created through the app. Direct database writes skip `validate()`.
 - Draft bookings also reserve their slot (`docstatus < 2`). Cancelling a booking frees it.
-- `pandit` and `puja_date` are indexed, so the lock stays narrow.
+- `pandit` and `puja_date` are indexed.
 
 ## API
 
@@ -150,7 +153,14 @@ Roles are shipped as fixtures.
 
 ## Tests
 
-Integration tests in `saitdesk/saitdesk/doctype/puja_booking/test_puja_booking.py` cover overlap rejection, commission, cancellation freeing the slot, past dates, zero dakshina and the commission limit.
+| File | Covers |
+|---|---|
+| `saitdesk/saitdesk/doctype/puja_booking/test_puja_booking.py` | Overlap rejection, commission, cancellation freeing the slot, past dates, zero dakshina, commission limit |
+| `saitdesk/test_concurrency.py` | Two concurrent edits cannot take the same slot |
+| `saitdesk/test_permissions.py` | Linking a user to a Pandit, and Pandits seeing only their own records |
+| `saitdesk/test_tasks.py` | Reminders sent once, only for tomorrow's confirmed bookings |
+
+GitHub Actions runs these tests and the React build on every pull request and on pushes to `main`.
 
 ```bash
 bench --site <test-site> set-config allow_tests true
@@ -173,6 +183,10 @@ bench start
 ```
 
 Open http://saitdesk.localhost:8000 and log in as `Administrator` with the password you chose during `new-site`. The app ships no demo data, so create a Pandit and a Puja Type first.
+
+## Reminders
+
+The reminder job needs the Frappe scheduler running and an outgoing Email Account configured. Each Pandit also needs a linked, enabled user with an email address.
 
 ## React booking page
 
