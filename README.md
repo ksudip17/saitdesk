@@ -117,7 +117,7 @@ sequenceDiagram
 Notes:
 - This protects bookings created through the app. Direct database writes skip `validate()`.
 - Draft bookings also reserve their slot (`docstatus < 2`). Cancelling a booking frees it.
-- `pandit` and `puja_date` are indexed.
+- A combined index on `(pandit, puja_date)` is forced on the overlap query, so it scans only that Pandit's bookings for the date.
 
 ## API
 
