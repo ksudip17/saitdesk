@@ -280,6 +280,17 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 
+# Permissions
+# -----------
+permission_query_conditions = {
+	"Pandit": "saitdesk.permissions.pandit_query",
+	"Puja Booking": "saitdesk.permissions.booking_query",
+}
+has_permission = {
+	"Pandit": "saitdesk.permissions.has_pandit_permission",
+	"Puja Booking": "saitdesk.permissions.has_booking_permission",
+}
+
 # Scheduled Tasks
 # ---------------
 # Every day at 18:00, remind Pandits about tomorrow's bookings.
