@@ -12,7 +12,7 @@ def send_booking_reminders():
 			"puja_date": add_days(today(), 1),
 			"reminder_sent_on": ["is", "not set"],
 		},
-		fields=["name", "pandit", "puja_type", "start_time", "jajman_name", "jajman_phone"],
+		fields=["name", "pandit", "puja_type", "start_time", "jajman_name", "jajman_phone", "address"],
 		order_by="start_time asc",
 	)
 
@@ -27,11 +27,12 @@ def send_booking_reminders():
 			frappe.sendmail(
 				recipients=[email],
 				subject=_("Puja tomorrow at {0}").format(format_time(booking.start_time)),
-				message=_("{0} at {1} for {2}, phone {3}. Booking {4}.").format(
+				message=_("{0} at {1} for {2}, phone {3}. Address: {4}. Booking {5}.").format(
 					escape_html(booking.puja_type),
 					format_time(booking.start_time),
 					escape_html(booking.jajman_name),
 					escape_html(booking.jajman_phone),
+					escape_html(booking.address or ""),
 					booking.name,
 				),
 			)

@@ -61,6 +61,7 @@ erDiagram
     PUJA_BOOKING {
         string jajman_name
         string jajman_phone
+        string address
         date puja_date
         time start_time
         time end_time
@@ -134,7 +135,7 @@ Example:
 curl -X POST "http://saitdesk.localhost:8000/api/method/saitdesk.api.create_booking" \
   -H "Authorization: token $KEY:$SECRET" \
   -H "Content-Type: application/json" \
-  -d '{"puja_type": "Satyanarayan Puja", "pandit": "<pandit-id>", "puja_date": "2027-01-15", "start_time": "09:00:00", "jajman_name": "Test User", "jajman_phone": "9800000000"}'
+  -d '{"puja_type": "Satyanarayan Puja", "pandit": "<pandit-id>", "puja_date": "2027-01-15", "start_time": "09:00:00", "jajman_name": "Test User", "jajman_phone": "9800000000", "address": "Test Address"}'
 ```
 
 ## Roles and permissions

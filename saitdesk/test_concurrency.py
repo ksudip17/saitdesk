@@ -48,6 +48,7 @@ class TestBookingConcurrency(IntegrationTestCase):
 				"start_time": start_time,
 				"jajman_name": "Test Family",
 				"jajman_phone": "9800000000",
+				"address": "Test Address",
 			}
 		)
 
