@@ -58,6 +58,7 @@ def create_booking(
 	start_time=None,
 	jajman_name=None,
 	jajman_phone=None,
+	address=None,
 	dakshina=None,
 ):
 	"""Create and submit a Puja Booking. Returns the booking name."""
@@ -68,6 +69,7 @@ def create_booking(
 		start_time=start_time,
 		jajman_name=jajman_name,
 		jajman_phone=jajman_phone,
+		address=address,
 	)
 
 	booking = frappe.get_doc(
@@ -79,6 +81,7 @@ def create_booking(
 			"start_time": start_time,
 			"jajman_name": jajman_name,
 			"jajman_phone": jajman_phone,
+			"address": address,
 			"dakshina": None if dakshina == "" else dakshina,  # empty means: use the Puja Type base dakshina
 		}
 	)

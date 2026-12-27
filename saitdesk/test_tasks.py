@@ -35,6 +35,7 @@ class TestBookingReminders(IntegrationTestCase):
 				"start_time": start_time,
 				"jajman_name": "Test Family",
 				"jajman_phone": "9800000000",
+				"address": "Test Address",
 			}
 		).insert()
 
@@ -42,6 +43,9 @@ class TestBookingReminders(IntegrationTestCase):
 		"""Run the job and count the emails for this test's Pandit."""
 		with patch("frappe.sendmail") as sendmail:
 			send_booking_reminders()
+		for call in sendmail.call_args_list:
+			if call.kwargs["recipients"] == [self.email]:
+				self.assertIn("Test Address", call.kwargs["message"])
 		return sum(call.kwargs["recipients"] == [self.email] for call in sendmail.call_args_list)
 
 	def test_reminds_once_for_tomorrow(self):

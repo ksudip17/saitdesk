@@ -100,6 +100,10 @@ const BookingForm = () => {
               Jajman phone
               <input name="jajman_phone" type="tel" required />
             </label>
+            <label>
+              Address
+              <textarea name="address" rows="3" required />
+            </label>
             <button>Book</button>
           </fieldset>
         </form>

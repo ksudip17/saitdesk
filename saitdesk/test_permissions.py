@@ -39,6 +39,7 @@ class TestPermissions(IntegrationTestCase):
 			start_time="09:00:00",
 			jajman_name="Test Family",
 			jajman_phone="9800000000",
+			address="Test Address",
 		)
 
 	def test_manager_can_link_and_unlink_a_user(self):

@@ -33,7 +33,7 @@ Pandit (master)                 Puja Type (master)
         |                                  | copied on create if empty
         v                                  v
                  Puja Booking (submittable, SAIT-.YYYY.-.####)
-                   jajman_name, jajman_phone
+                   jajman_name, jajman_phone, address
                    puja_type -> Puja Type
                    pandit    -> Pandit
                    puja_date, start_time, end_time (computed)

@@ -29,6 +29,7 @@ class TestPujaBooking(IntegrationTestCase):
 				"doctype": "Puja Booking",
 				"jajman_name": "Test Family",
 				"jajman_phone": "9800000000",
+				"address": "Test Address",
 				"puja_type": self.puja_type.name,
 				"pandit": pandit or self.pandit.name,
 				"puja_date": self.date,
@@ -102,6 +103,12 @@ class TestPujaBooking(IntegrationTestCase):
 			start_time="10:00:00",
 			jajman_name="Test Family",
 			jajman_phone="9800000000",
+			address="Test Address",
 			dakshina="",
 		)
 		self.assertEqual(frappe.db.get_value("Puja Booking", name, "dakshina"), 5000)
+
+	# 8. A booking without an address is rejected
+	def test_booking_without_address_is_rejected(self):
+		with self.assertRaises(frappe.MandatoryError):
+			self.make_booking("10:00:00", address=None).insert()
