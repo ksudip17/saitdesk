@@ -143,7 +143,7 @@ curl -X POST "http://saitdesk.localhost:8000/api/method/saitdesk.api.create_book
 |---|---|
 | System Manager | Full access |
 | SaitDesk Manager | Full access to SaitDesk DocTypes |
-| Pandit | Read only, and only their own bookings (through a User Permission on their Pandit record) |
+| Pandit | Read only, and only their own bookings (a User Permission, plus permission hooks in `permissions.py` if it is missing) |
 
 Roles are shipped as fixtures.
 
