@@ -67,7 +67,7 @@ class PujaBooking(Document):
 			#    the latest committed rows even under REPEATABLE READ.
 			clash = frappe.db.sql(
 				"""
-				select name from `tabPuja Booking`
+				select name from `tabPuja Booking` force index (pandit_puja_date_index)
 				where pandit = %(pandit)s
 					and puja_date = %(date)s
 					and docstatus < 2
@@ -101,3 +101,9 @@ class PujaBooking(Document):
 
 	def on_cancel(self):
 		self.db_set("status", "Cancelled")
+
+
+def on_doctype_update():
+	# The overlap check forces this index, so its locking read scans only one
+	# Pandit's bookings for the day.
+	frappe.db.add_index("Puja Booking", ["pandit", "puja_date"])
